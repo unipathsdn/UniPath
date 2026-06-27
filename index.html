@@ -1,0 +1,3660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniPath - منصة المنح الدراسية الذكية</title>
+  <meta name="description" content="منصة UniPath الذكية لاكتشاف وتقديم أفضل المنح الدراسية العالمية">
+  <meta name="theme-color" content="#0A2647">
+  <style>
+    /* ============================================
+           GLOBAL VARIABLES & RESET
+           ============================================ */
+    :root {
+      --color-navy: #0A2647;
+      --color-teal: #2C7A7B;
+      --color-turquoise: #4FD1C5;
+      --color-light-bg: #F7FAFC;
+      --color-light-surface: #FFFFFF;
+      --color-light-text-primary: #1A202C;
+      --color-light-text-secondary: #4A5568;
+      --color-light-border: #E2E8F0;
+      --color-dark-bg: #0F172A;
+      --color-dark-surface: #1E293B;
+      --color-dark-text-primary: #F8FAFC;
+      --color-dark-text-secondary: #94A3B8;
+      --color-dark-border: #334155;
+      --color-success: #10B981;
+      --color-warning: #F59E0B;
+      --color-danger: #EF4444;
+      --color-info: #3B82F6;
+      --spacing-xs: 0.25rem;
+      --spacing-sm: 0.5rem;
+      --spacing-md: 1rem;
+      --spacing-lg: 1.5rem;
+      --spacing-xl: 2rem;
+      --spacing-2xl: 3rem;
+      --spacing-3xl: 4rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Light Mode (Default) */
+    body {
+      --bg-primary: var(--color-light-bg);
+      --bg-secondary: var(--color-light-surface);
+      --text-primary: var(--color-light-text-primary);
+      --text-secondary: var(--color-light-text-secondary);
+      --border-color: var(--color-light-border);
+      --card-shadow: var(--shadow-md);
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      --bg-primary: var(--color-dark-bg);
+      --bg-secondary: var(--color-dark-surface);
+      --text-primary: var(--color-dark-text-primary);
+      --text-secondary: var(--color-dark-text-secondary);
+      --border-color: var(--color-dark-border);
+      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color var(--transition-base), color var(--transition-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--spacing-md);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      color: var(--color-navy);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: var(--color-navy);
+    }
+
+    h3 {
+      font-size: 1.875rem;
+      color: var(--color-teal);
+    }
+
+    h4 {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    h5 {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    h6 {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    p {
+      margin-bottom: var(--spacing-md);
+      color: var(--text-secondary);
+    }
+
+    a {
+      color: var(--color-teal);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--color-turquoise);
+    }
+
+    /* ============================================
+           BUTTONS & INTERACTIVE ELEMENTS
+           ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-teal), var(--color-turquoise));
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--color-teal);
+      border: 2px solid var(--color-teal);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-teal);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: var(--spacing-sm) var(--spacing-md);
+      font-size: 0.875rem;
+    }
+
+    .btn-lg {
+      padding: var(--spacing-lg) var(--spacing-2xl);
+      font-size: 1.125rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-turquoise);
+      color: var(--color-turquoise);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-turquoise);
+      color: white;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(79, 209, 197, 0.1);
+      color: var(--color-teal);
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Hover Effects Library */
+    .hover-lift {
+      transition: transform var(--transition-base);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-5px);
+    }
+
+    .hover-glow:hover {
+      box-shadow: 0 0 15px var(--color-turquoise);
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.05);
+    }
+
+    /* Animation Library */
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      70% {
+        transform: scale(0.9);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -1000px 0;
+      }
+
+      100% {
+        background-position: 1000px 0;
+      }
+    }
+
+    .animate-bounce-in {
+      animation: bounceIn 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    .animate-slide-in-right {
+      animation: slideInRight 0.6s ease-out;
+    }
+
+    .animate-slide-in-left {
+      animation: slideInLeft 0.6s ease-out;
+    }
+
+    .animate-slide-in-up {
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    .animate-slide-in-down {
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .animate-zoom-in {
+      animation: zoomIn 0.6s ease-out;
+    }
+
+    .animate-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    /* Advanced Component Styles */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .shimmer-effect {
+      background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+      background-repeat: no-repeat;
+      background-size: 1000px 100%;
+      display: inline-block;
+      position: relative;
+      animation: shimmer 2s infinite linear;
+    }
+
+    .skeleton {
+      background-color: #e2e5e7;
+      background-image: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+      background-size: 200px 100%;
+      background-repeat: no-repeat;
+      animation: skeleton-loading 1.5s infinite;
+    }
+
+    @keyframes skeleton-loading {
+      0% {
+        background-position: -200px 0;
+      }
+
+      100% {
+        background-position: calc(200px + 100%) 0;
+      }
+    }
+
+    /* Responsive Utilities */
+    @media (max-width: 1200px) {
+      .container {
+        max-width: 960px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        max-width: 720px;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        max-width: 540px;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        width: 100%;
+        padding: 0 var(--spacing-md);
+      }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-navy);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-teal);
+    }
+
+    /* Selection Color */
+    ::selection {
+      background: var(--color-turquoise);
+      color: white;
+    }
+
+    /* Advanced UI Patterns */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .badge-primary {
+      background: var(--color-navy);
+      color: white;
+    }
+
+    .badge-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .badge-info {
+      background: var(--color-info);
+      color: white;
+    }
+
+    .badge-warning {
+      background: var(--color-warning);
+      color: var(--color-navy);
+    }
+
+    .list-group {
+      display: flex;
+      flex-direction: column;
+      padding-left: 0;
+      margin-bottom: 0;
+      border-radius: var(--radius-md);
+    }
+
+    .list-group-item {
+      position: relative;
+      display: block;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .list-group-item:first-child {
+      border-top-left-radius: inherit;
+      border-top-right-radius: inherit;
+    }
+
+    .list-group-item:last-child {
+      border-bottom-right-radius: inherit;
+      border-bottom-left-radius: inherit;
+    }
+
+    /* Tooltip Pattern */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 120px;
+      background-color: var(--color-navy);
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px 0;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -60px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Form Controls Advanced */
+    .form-floating {
+      position: relative;
+    }
+
+    .form-floating>.form-control {
+      height: calc(3.5rem + 2px);
+      padding: 1rem 0.75rem;
+    }
+
+    .form-floating>label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      padding: 1rem 0.75rem;
+      pointer-events: none;
+      border: 1px solid transparent;
+      transform-origin: 0 0;
+      transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    }
+
+    /* Progress Bars */
+    .progress {
+      display: flex;
+      height: 1rem;
+      overflow: hidden;
+      font-size: 0.75rem;
+      background-color: var(--bg-secondary);
+      border-radius: 0.5rem;
+    }
+
+    .progress-bar {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      background-color: var(--color-turquoise);
+      transition: width 0.6s ease;
+    }
+
+    /* Cards Variation */
+    .card-horizontal {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .card-horizontal img {
+      width: 30%;
+      object-fit: cover;
+    }
+
+    /* Shadow Utilities */
+    .shadow-none {
+      box-shadow: none !important;
+    }
+
+    .shadow-sm {
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+    }
+
+    .shadow {
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .shadow-lg {
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    }
+
+    /* Spacing Utilities Expansion */
+    .m-0 {
+      margin: 0 !important;
+    }
+
+    .mt-0 {
+      margin-top: 0 !important;
+    }
+
+    .mb-0 {
+      margin-bottom: 0 !important;
+    }
+
+    .p-0 {
+      padding: 0 !important;
+    }
+
+    .pt-0 {
+      padding-top: 0 !important;
+    }
+
+    .pb-0 {
+      padding-bottom: 0 !important;
+    }
+
+    .w-100 {
+      width: 100% !important;
+    }
+
+    .h-100 {
+      height: 100% !important;
+    }
+
+    /* Text Utilities */
+    .text-left {
+      text-align: left !important;
+    }
+
+    .text-right {
+      text-align: right !important;
+    }
+
+    .text-center {
+      text-align: center !important;
+    }
+
+    .text-justify {
+      text-align: justify !important;
+    }
+
+    .text-nowrap {
+      white-space: nowrap !important;
+    }
+
+    .text-lowercase {
+      text-transform: lowercase !important;
+    }
+
+    .text-uppercase {
+      text-transform: uppercase !important;
+    }
+
+    .text-capitalize {
+      text-transform: capitalize !important;
+    }
+
+    .fw-light {
+      font-weight: 300 !important;
+    }
+
+    .fw-normal {
+      font-weight: 400 !important;
+    }
+
+    .fw-bold {
+      font-weight: 700 !important;
+    }
+
+    .fw-bolder {
+      font-weight: 900 !important;
+    }
+
+    .fst-italic {
+      font-style: italic !important;
+    }
+
+    .fst-normal {
+      font-style: normal !important;
+    }
+
+    /* Flex Utilities */
+    .d-flex {
+      display: flex !important;
+    }
+
+    .flex-row {
+      flex-direction: row !important;
+    }
+
+    .flex-column {
+      flex-direction: column !important;
+    }
+
+    .justify-content-start {
+      justify-content: flex-start !important;
+    }
+
+    .justify-content-end {
+      justify-content: flex-end !important;
+    }
+
+    .justify-content-center {
+      justify-content: center !important;
+    }
+
+    .justify-content-between {
+      justify-content: space-between !important;
+    }
+
+    .align-items-start {
+      align-items: flex-start !important;
+    }
+
+    .align-items-end {
+      align-items: flex-end !important;
+    }
+
+    .align-items-center {
+      align-items: center !important;
+    }
+
+    /* Display Utilities */
+    .d-none {
+      display: none !important;
+    }
+
+    .d-block {
+      display: block !important;
+    }
+
+    .d-inline {
+      display: inline !important;
+    }
+
+    .d-inline-block {
+      display: inline-block !important;
+    }
+
+    /* Position Utilities */
+    .position-relative {
+      position: relative !important;
+    }
+
+    .position-absolute {
+      position: absolute !important;
+    }
+
+    .position-fixed {
+      position: fixed !important;
+    }
+
+    .position-sticky {
+      position: sticky !important;
+    }
+
+    .top-0 {
+      top: 0 !important;
+    }
+
+    .bottom-0 {
+      bottom: 0 !important;
+    }
+
+    .start-0 {
+      left: 0 !important;
+    }
+
+    .end-0 {
+      right: 0 !important;
+    }
+
+    /* Border Utilities */
+    .border {
+      border: 1px solid var(--border-color) !important;
+    }
+
+    .border-0 {
+      border: 0 !important;
+    }
+
+    .border-top {
+      border-top: 1px solid var(--border-color) !important;
+    }
+
+    .border-bottom {
+      border-bottom: 1px solid var(--border-color) !important;
+    }
+
+    .rounded {
+      border-radius: var(--radius-md) !important;
+    }
+
+    .rounded-circle {
+      border-radius: 50% !important;
+    }
+
+    .rounded-pill {
+      border-radius: 50rem !important;
+    }
+
+    /* Overflow Utilities */
+    .overflow-auto {
+      overflow: auto !important;
+    }
+
+    .overflow-hidden {
+      overflow: hidden !important;
+    }
+
+    .overflow-visible {
+      overflow: visible !important;
+    }
+
+    .overflow-scroll {
+      overflow: scroll !important;
+    }
+
+
+
+
+
+    /* ============================================
+           LAYOUT & CONTAINERS
+           ============================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-lg);
+    }
+
+    .container-fluid {
+      width: 100%;
+      padding: 0 var(--spacing-lg);
+    }
+
+    .section {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .section-dark {
+      background: var(--color-navy);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--spacing-lg);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .flex-col {
+      flex-direction: column;
+    }
+
+    .gap-sm {
+      gap: var(--spacing-sm);
+    }
+
+    .gap-md {
+      gap: var(--spacing-md);
+    }
+
+    .gap-lg {
+      gap: var(--spacing-lg);
+    }
+
+    /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-base);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md) 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-navy);
+      transition: transform var(--transition-base);
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    nav {
+      display: flex;
+      gap: var(--spacing-2xl);
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-primary);
+      font-weight: 600;
+      position: relative;
+      transition: color var(--transition-fast);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-turquoise);
+      transition: width var(--transition-base);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: center;
+    }
+
+    .theme-toggle {
+      width: 50px;
+      height: 26px;
+      background: var(--border-color);
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      position: relative;
+      transition: background var(--transition-base);
+      display: flex;
+      align-items: center;
+      padding: 2px;
+    }
+
+    .theme-toggle.active {
+      background: var(--color-turquoise);
+    }
+
+    .theme-toggle-circle {
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      transition: transform var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .theme-toggle.active .theme-toggle-circle {
+      transform: translateX(24px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all var(--transition-base);
+    }
+
+    /* ============================================
+           HERO SECTION
+           ============================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+      color: white;
+      padding: var(--spacing-3xl) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: rgba(79, 209, 197, 0.1);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: rgba(44, 122, 123, 0.1);
+      border-radius: 50%;
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(30px);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: white;
+      margin-bottom: var(--spacing-lg);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex-wrap: wrap;
+    }
+
+    .hero .btn-primary {
+      background: white;
+      color: var(--color-navy);
+    }
+
+    .hero .btn-primary:hover {
+      background: var(--color-light-bg);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-3xl);
+    }
+
+    .stat-item {
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--color-turquoise);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .stat-label {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ============================================
+           CARDS & SCHOLARSHIP ITEMS
+           ============================================ */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-lg);
+      box-shadow: var(--card-shadow);
+      transition: all var(--transition-base);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-turquoise);
+    }
+
+    .scholarship-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scholarship-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-teal), var(--color-turquoise));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--transition-base);
+    }
+
+    .scholarship-card:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .scholarship-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .scholarship-title {
+      flex: 1;
+    }
+
+    .scholarship-title h3 {
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .flag {
+      font-size: 1.5rem;
+    }
+
+    .funding-badge {
+      display: inline-block;
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--color-success);
+      color: white;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .funding-badge.partial {
+      background: var(--color-warning);
+    }
+
+    .scholarship-meta {
+      display: flex;
+      gap: var(--spacing-md);
+      margin: var(--spacing-md) 0;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      color: var(--text-secondary);
+    }
+
+    .scholarship-description {
+      flex: 1;
+      margin-bottom: var(--spacing-md);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .scholarship-footer {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-top: auto;
+    }
+
+    .scholarship-footer .btn {
+      flex: 1;
+    }
+
+    /* ============================================
+           FILTERS & SEARCH
+           ============================================ */
+    .filter-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .filter-group label {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .filter-group input,
+    .filter-group select {
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-group input:focus,
+    .filter-group select:focus {
+      outline: none;
+      border-color: var(--color-turquoise);
+      box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.1);
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+
+    /* ============================================
+           MODAL/DETAILS POPUP
+           ============================================ */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      animation: fadeIn 0.3s ease-out;
+      overflow-y: auto;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-xl);
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.4s ease-out;
+      position: relative;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      background: var(--bg-secondary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: var(--spacing-lg);
+    }
+
+    .modal-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .modal-section h4 {
+      color: var(--color-teal);
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .detail-item {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 150px;
+    }
+
+    .detail-value {
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    /* ============================================
+           COMPARISON TABLE
+           ============================================ */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--spacing-lg) 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .comparison-table thead {
+      background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+      color: white;
+    }
+
+    .comparison-table th {
+      padding: var(--spacing-md);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .comparison-table td {
+      padding: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .comparison-table tbody tr:hover {
+      background: var(--color-light-bg);
+    }
+
+    body.dark-mode .comparison-table tbody tr:hover {
+      background: rgba(79, 209, 197, 0.1);
+    }
+
+    /* ============================================
+           DASHBOARD
+           ============================================ */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .dashboard-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+
+    .dashboard-card.highlight {
+      border: 2px solid var(--color-turquoise);
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.05), rgba(44, 122, 123, 0.05));
+    }
+
+    .dashboard-value {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--color-teal);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .dashboard-label {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================
+           FOOTER
+           ============================================ */
+    footer {
+      background: var(--color-navy);
+      color: white;
+      padding: var(--spacing-3xl) 0 var(--spacing-lg);
+      margin-top: var(--spacing-3xl);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .footer-section h4 {
+      color: var(--color-turquoise);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-section a:hover {
+      color: var(--color-turquoise);
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: rgba(79, 209, 197, 0.2);
+      border-radius: 50%;
+      color: var(--color-turquoise);
+      transition: all var(--transition-base);
+      text-decoration: none;
+      font-size: 1.25rem;
+    }
+
+    .social-link:hover {
+      background: var(--color-turquoise);
+      color: var(--color-navy);
+      transform: translateY(-4px);
+    }
+
+    .footer-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: var(--spacing-lg);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    .whatsapp-button {
+      position: fixed;
+      bottom: var(--spacing-lg);
+      left: var(--spacing-lg);
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #25D366, #20BA61);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      z-index: 999;
+      text-decoration: none;
+    }
+
+    .whatsapp-button:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-xl);
+    }
+
+    /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-mobile {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+        z-index: 999;
+        animation: slideDown 0.3s ease-out;
+      }
+
+      .nav-mobile a {
+        display: block;
+        padding: var(--spacing-md);
+      }
+
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .modal-content {
+        width: 95%;
+        max-height: 95vh;
+      }
+
+      .comparison-table {
+        font-size: 0.85rem;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: var(--spacing-sm);
+      }
+
+      .section {
+        padding: var(--spacing-2xl) 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 var(--spacing-md);
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .hero {
+        padding: var(--spacing-2xl) 0;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .whatsapp-button {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+    }
+
+    /* ============================================
+           ANIMATIONS & TRANSITIONS
+           ============================================ */
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.6s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .scale-in {
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+    .text-center {
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    .mt-sm {
+      margin-top: var(--spacing-sm);
+    }
+
+    .mt-md {
+      margin-top: var(--spacing-md);
+    }
+
+    .mt-lg {
+      margin-top: var(--spacing-lg);
+    }
+
+    .mt-xl {
+      margin-top: var(--spacing-xl);
+    }
+
+    .mb-sm {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .mb-md {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .mb-lg {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .mb-xl {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .p-sm {
+      padding: var(--spacing-sm);
+    }
+
+    .p-md {
+      padding: var(--spacing-md);
+    }
+
+    .p-lg {
+      padding: var(--spacing-lg);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .visible {
+      display: block !important;
+    }
+
+    .opacity-50 {
+      opacity: 0.5;
+    }
+
+    .opacity-75 {
+      opacity: 0.75;
+    }
+
+    .rounded {
+      border-radius: var(--radius-lg);
+    }
+
+    .rounded-full {
+      border-radius: 9999px;
+    }
+
+    .shadow {
+      box-shadow: var(--shadow-md);
+    }
+
+    .shadow-lg {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .text-primary {
+      color: var(--text-primary);
+    }
+
+    .bg-gradient {
+      background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--color-turquoise);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ============================================
+           ADDITIONAL ENHANCEMENTS
+           ============================================ */
+    .badge {
+      display: inline-block;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: var(--color-info);
+      color: white;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .alert {
+      padding: var(--spacing-md);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--spacing-lg);
+      border-left: 4px solid;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--color-success);
+      color: var(--color-success);
+    }
+
+    .alert-warning {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--color-warning);
+      color: var(--color-warning);
+    }
+
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--color-danger);
+      color: var(--color-danger);
+    }
+
+    .alert-info {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--color-info);
+      color: var(--color-info);
+    }
+
+    .tooltip {
+      position: relative;
+      display: inline-block;
+      cursor: help;
+    }
+
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      width: 200px;
+      background-color: var(--color-navy);
+      color: white;
+      text-align: center;
+      padding: var(--spacing-sm);
+      border-radius: var(--radius-md);
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -100px;
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      font-size: 0.85rem;
+    }
+
+    .tooltip:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-lg);
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb a {
+      color: var(--color-teal);
+    }
+
+    .breadcrumb span {
+      color: var(--text-secondary);
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: var(--spacing-md) 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-teal), var(--color-turquoise));
+      transition: width var(--transition-slow);
+      border-radius: 4px;
+    }
+
+    .tag-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--color-turquoise);
+      color: white;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tag-remove {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform var(--transition-fast);
+    }
+
+    .tag-remove:hover {
+      transform: scale(1.2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-3xl) var(--spacing-lg);
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-lg);
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .empty-state p {
+      margin-bottom: var(--spacing-lg);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================
+         HEADER & NAVIGATION
+         ============================================ -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="./logo.png" class="logo-icon"></img>
+          <span>UniPath</span>
+        </div>
+        <nav>
+          <a href="#scholarships">المنح الدراسية</a>
+          <a href="#features">الميزات</a>
+          <a href="#dashboard">لوحة التحكم</a>
+          <a href="#contact">تواصل معنا</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" title="تبديل الوضع الليلي/النهاري">
+            <div class="theme-toggle-circle">☀️</div>
+          </button>
+          <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>اكتشف منحتك الدراسية المثالية</h1>
+        <p>منصة UniPath الذكية تساعدك في العثور على أفضل الفرص الدراسية العالمية والتقديم بثقة</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="scrollToScholarships()">استكشف المنح</button>
+          <button class="btn btn-secondary btn-lg" onclick="openModal('matching-modal')">نظام المطابقة الذكي</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number" id="stat-scholarships">50+</div>
+            <div class="stat-label">منحة دراسية</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-countries">30+</div>
+            <div class="stat-label">دولة</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-students">10K+</div>
+            <div class="stat-label">طالب مستفيد</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         FEATURES SECTION
+         ============================================ -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="text-center mb-xl">الميزات المتقدمة</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h4>🔍 البحث الذكي</h4>
+          <p>ابحث عن المنح بسهولة باستخدام فلاتر متقدمة حسب الدولة والتخصص والتمويل</p>
+        </div>
+        <div class="card">
+          <h4>⚖️ أداة المقارنة</h4>
+          <p>قارن بين المنح المختلفة في جدول احترافي واختر الأفضل لك</p>
+        </div>
+        <div class="card">
+          <h4>🎯 نظام المطابقة</h4>
+          <p>أدخل بياناتك واحصل على توصيات شخصية للمنح المناسبة لك</p>
+        </div>
+        <div class="card">
+          <h4>📊 لوحة التحكم</h4>
+          <p>تابع إحصائيات المنح والمواعيد النهائية والفرص الجديدة</p>
+        </div>
+        <div class="card">
+          <h4>💡 نصائح مفيدة</h4>
+          <p>احصل على نصائح متخصصة لكل منحة لزيادة فرص قبولك</p>
+        </div>
+        <div class="card">
+          <h4>🌙 الوضع الليلي</h4>
+          <p>استمتع بتجربة مريحة للعين مع الوضع الليلي والنهاري</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         SUCCESS ROADMAP SECTION
+         ============================================ -->
+  <section class="section bg-gradient" style="color: white;">
+    <div class="container">
+      <h2 class="text-center mb-xl" style="color: white;">مسار النجاح مع UniPath</h2>
+      <div class="grid grid-4">
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <div style="font-size: 2rem; margin-bottom: var(--spacing-md);">1️⃣</div>
+          <h4 style="color: white;">اكتشف</h4>
+          <p style="color: rgba(255,255,255,0.8);">استخدم محرك البحث الذكي للعثور على المنح التي تناسب طموحاتك.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <div style="font-size: 2rem; margin-bottom: var(--spacing-md);">2️⃣</div>
+          <h4 style="color: white;">قارن</h4>
+          <p style="color: rgba(255,255,255,0.8);">وازن بين الفرص المتاحة باستخدام أداة المقارنة الاحترافية.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <div style="font-size: 2rem; margin-bottom: var(--spacing-md);">3️⃣</div>
+          <h4 style="color: white;">جهز</h4>
+          <p style="color: rgba(255,255,255,0.8);">اتبع نصائح UniPath لتجهيز ملف تقديم قوي ومثالي.</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <div style="font-size: 2rem; margin-bottom: var(--spacing-md);">4️⃣</div>
+          <h4 style="color: white;">قدم</h4>
+          <p style="color: rgba(255,255,255,0.8);">قدم على منحتك المفضلة وانطلق نحو مستقبلك المشرق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         FILTER & SEARCH SECTION
+         ============================================ -->
+  <section class="section" id="scholarships">
+    <div class="container">
+      <h2 class="text-center mb-xl">المنح الدراسية المتاحة</h2>
+
+      <div class="filter-section">
+        <h3>تصفية المنح</h3>
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="searchInput">البحث</label>
+            <input type="text" id="searchInput" placeholder="ابحث عن منحة...">
+          </div>
+          <div class="filter-group">
+            <label for="countryFilter">الدولة</label>
+            <select id="countryFilter">
+              <option value="">جميع الدول</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="degreeFilter">المستوى الدراسي</label>
+            <select id="degreeFilter">
+              <option value="">جميع المستويات</option>
+              <option value="bachelor">بكالوريوس</option>
+              <option value="master">ماجستير</option>
+              <option value="phd">دكتوراه</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="fundingFilter">نوع التمويل</label>
+            <select id="fundingFilter">
+              <option value="">جميع الأنواع</option>
+              <option value="full">تمويل كامل</option>
+              <option value="partial">تمويل جزئي</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" onclick="applyFilters()">تطبيق الفلاتر</button>
+          <button class="btn btn-secondary" onclick="resetFilters()">إعادة تعيين</button>
+        </div>
+      </div>
+
+      <div id="scholarshipsGrid" class="grid grid-2"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-state-icon">🔍</div>
+        <h3>لم يتم العثور على نتائج</h3>
+        <p>حاول تغيير معايير البحث والفلاتر</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         DASHBOARD SECTION
+         ============================================ -->
+  <section class="section section-dark" id="dashboard">
+    <div class="container">
+      <h2 style="color: white;" class="text-center mb-xl">لوحة التحكم</h2>
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="dashboard-value" id="dashValue1">50</div>
+          <div class="dashboard-label">إجمالي المنح</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-value" id="dashValue2">12</div>
+          <div class="dashboard-label">منح تنتهي قريباً</div>
+        </div>
+        <div class="dashboard-card highlight">
+          <div class="dashboard-value" id="dashValue3">8</div>
+          <div class="dashboard-label">منح جديدة هذا الشهر</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-value" id="dashValue4">30+</div>
+          <div class="dashboard-label">دول مشمولة</div>
+        </div>
+      </div>
+
+      <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+        <h3 style="color: var(--color-turquoise);">أقرب المواعيد النهائية</h3>
+        <div id="upcomingDeadlines" style="margin-top: var(--spacing-lg);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         FAQ SECTION
+         ============================================ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="text-center mb-xl">الأسئلة الشائعة</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h5>كيف يمكنني البدء في التقديم؟</h5>
+          <p>يمكنك البدء بالبحث عن المنح التي تناسب تخصصك ومعدلك الدراسي، ثم قراءة شروط كل منحة وتجهيز المستندات
+            المطلوبة.</p>
+        </div>
+        <div class="card">
+          <h5>هل خدمات UniPath مجانية؟</h5>
+          <p>نعم، تصفح المنح واستخدام أدوات البحث والمقارنة والمطابقة مجاني تماماً لجميع الطلاب.</p>
+        </div>
+        <div class="card">
+          <h5>ما هي أهم المستندات المطلوبة للمنح؟</h5>
+          <p>غالباً ما تشمل: الشهادات الدراسية، كشوف الدرجات، خطاب الدافع، خطابات التوصية، وإثبات كفاءة اللغة.</p>
+        </div>
+        <div class="card">
+          <h5>كيف تضمن UniPath دقة المعلومات؟</h5>
+          <p>نقوم بتحديث قاعدة بياناتنا دورياً من المصادر الرسمية لكل منحة لضمان حصولك على أدق التفاصيل.</p>
+        </div>
+        <div class="card">
+          <h5>هل يمكنني التقديم على أكثر من منحة؟</h5>
+          <p>نعم، يمكنك التقديم على أي عدد من المنح طالما أنك تستوفي شروط الأهلية لكل منها.</p>
+        </div>
+        <div class="card">
+          <h5>كيف أحصل على استشارة خاصة؟</h5>
+          <p>يمكنك التواصل معنا مباشرة عبر الواتساب من خلال الأزرار المتاحة في الموقع للحصول على دعم مخصص.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         RESOURCES HUB SECTION
+         ============================================ -->
+  <section class="section bg-primary" id="resources">
+    <div class="container">
+      <h2 class="text-center mb-xl">مركز المصادر الأكاديمية</h2>
+      <div class="grid grid-3">
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">📝</div>
+          <h4>دليل كتابة خطاب الدافع (SOP)</h4>
+          <p>تعلم كيفية كتابة خطاب دافع احترافي يجذب انتباه لجان القبول ويبرز نقاط قوتك.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذا الدليل قريباً!', 'info')">اقرأ
+            المزيد</button>
+        </div>
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">📄</div>
+          <h4>نماذج السيرة الذاتية الأكاديمية</h4>
+          <p>مجموعة من القوالب الجاهزة للسيرة الذاتية المصممة خصيصاً للتقديم على المنح والجامعات.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذه النماذج قريباً!', 'info')">استعراض
+            النماذج</button>
+        </div>
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🗣️</div>
+          <h4>الاستعداد لمقابلة المنحة</h4>
+          <p>أهم الأسئلة المتوقعة في مقابلات المنح الدراسية وكيفية الإجابة عليها بثقة واحترافية.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذا المقال قريباً!', 'info')">تعلم
+            كيف</button>
+        </div>
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🌐</div>
+          <h4>اختبارات اللغة (IELTS/TOEFL)</h4>
+          <p>دليل شامل لأهم اختبارات اللغة المطلوبة وكيفية التحضير لها والحصول على درجات عالية.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذا الدليل قريباً!', 'info')">اكتشف
+            المزيد</button>
+        </div>
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">📜</div>
+          <h4>توثيق الشهادات والمستندات</h4>
+          <p>كل ما تحتاج معرفته عن خطوات توثيق وترجمة الأوراق الرسمية للتقديم الدولي.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذا المقال قريباً!', 'info')">اقرأ
+            الدليل</button>
+        </div>
+        <div class="card scholarship-card">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🎓</div>
+          <h4>اختيار التخصص الجامعي</h4>
+          <p>كيف تختار التخصص المناسب لميولك ولسوق العمل العالمي في المستقبل.</p>
+          <button class="btn btn-secondary btn-sm" onclick="showAlert('سيتم توفير هذا المقال قريباً!', 'info')">ابحث عن
+            تخصصك</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         TESTIMONIALS SECTION
+         ============================================ -->
+  <section class="section section-dark" id="testimonials">
+    <div class="container">
+      <h2 style="color: white;" class="text-center mb-xl">قصص نجاح طلابنا</h2>
+      <div class="grid grid-3">
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <p style="font-style: italic; color: rgba(255,255,255,0.8);">"بفضل UniPath، وجدت منحة الحكومة التركية وقدمت
+            عليها بنجاح. النصائح كانت مفيدة جداً!"</p>
+          <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+            <div
+              style="width: 40px; height: 40px; background: var(--color-turquoise); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+              أ</div>
+            <div>
+              <div style="font-weight: bold;">أحمد محمد</div>
+              <div style="font-size: 0.8rem; opacity: 0.7;">طالب في تركيا</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <p style="font-style: italic; color: rgba(255,255,255,0.8);">"نظام المطابقة الذكي وفر علي الكثير من الوقت.
+            اكتشفت منحاً لم أكن أعرف بوجودها."</p>
+          <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+            <div
+              style="width: 40px; height: 40px; background: var(--color-turquoise); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+              س</div>
+            <div>
+              <div style="font-weight: bold;">سارة علي</div>
+              <div style="font-size: 0.8rem; opacity: 0.7;">طالبة في المجر</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+          <p style="font-style: italic; color: rgba(255,255,255,0.8);">"أداة المقارنة ساعدتني في اختيار المنحة الأفضل لي
+            من حيث التمويل والمميزات."</p>
+          <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+            <div
+              style="width: 40px; height: 40px; background: var(--color-turquoise); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+              ي</div>
+            <div>
+              <div style="font-weight: bold;">ياسين حسن</div>
+              <div style="font-size: 0.8rem; opacity: 0.7;">طالب في ألمانيا</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         TEAM SECTION
+         ============================================ -->
+  <section class="section" id="team">
+    <div class="container">
+      <h2 class="text-center mb-xl">فريق UniPath</h2>
+      <div class="grid grid-4">
+        <div class="card text-center hover-lift">
+          <div
+            style="width: 100px; height: 100px; background: var(--color-navy); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+            👨‍💻</div>
+          <h4>أحمد خالد</h4>
+          <p>المؤسس والمدير التقني</p>
+        </div>
+        <div class="card text-center hover-lift">
+          <div
+            style="width: 100px; height: 100px; background: var(--color-teal); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+            👩‍🏫</div>
+          <h4>ليلى حسن</h4>
+          <p>مستشارة المنح الدراسية</p>
+        </div>
+        <div class="card text-center hover-lift">
+          <div
+            style="width: 100px; height: 100px; background: var(--color-turquoise); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+            👨‍🎨</div>
+          <h4>عمر ياسين</h4>
+          <p>مصمم تجربة المستخدم</p>
+        </div>
+        <div class="card text-center hover-lift">
+          <div
+            style="width: 100px; height: 100px; background: var(--color-info); border-radius: 50%; margin: 0 auto var(--spacing-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+            👩‍💼</div>
+          <h4>نور الهدى</h4>
+          <p>مديرة علاقات الطلاب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+         MATCHING MODAL
+         ============================================ -->
+  <div class="modal" id="matching-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>نظام المطابقة الذكي 🎯</h3>
+        <button class="modal-close" onclick="closeModal('matching-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>أدخل بياناتك واحصل على توصيات شخصية للمنح المناسبة لك</p>
+        <div class="filter-grid" style="margin-top: var(--spacing-lg);">
+          <div class="filter-group">
+            <label for="matchGPA">معدلك التراكمي</label>
+            <input type="number" id="matchGPA" placeholder="مثال: 3.5" min="0" max="4" step="0.1">
+          </div>
+          <div class="filter-group">
+            <label for="matchCountry">الدولة المفضلة</label>
+            <select id="matchCountry"></select>
+          </div>
+          <div class="filter-group">
+            <label for="matchDegree">المستوى الدراسي</label>
+            <select id="matchDegree">
+              <option value="bachelor">بكالوريوس</option>
+              <option value="master">ماجستير</option>
+              <option value="phd">دكتوراه</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="matchMajor">التخصص</label>
+            <input type="text" id="matchMajor" placeholder="مثال: الهندسة">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="runMatching()"
+          style="width: 100%; margin-top: var(--spacing-lg);">
+          احسب المطابقة
+        </button>
+        <div id="matchingResults" style="margin-top: var(--spacing-lg);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+         SCHOLARSHIP DETAILS MODAL
+         ============================================ -->
+  <div class="modal" id="details-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="detailsTitle"></h3>
+        <button class="modal-close" onclick="closeModal('details-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="detailsBody"></div>
+      <div
+        style="padding: var(--spacing-lg); border-top: 1px solid var(--border-color); display: flex; gap: var(--spacing-md);">
+        <button class="btn btn-primary" onclick="addToComparison()">إضافة للمقارنة</button>
+        <button class="btn btn-secondary" onclick="shareScholarship()">مشاركة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+         COMPARISON MODAL
+         ============================================ -->
+  <div class="modal" id="comparison-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>مقارنة المنح</h3>
+        <button class="modal-close" onclick="closeModal('comparison-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="comparisonContent"></div>
+        <button class="btn btn-primary" onclick="clearComparison()" style="margin-top: var(--spacing-lg); width: 100%;">
+          مسح المقارنة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+         FOOTER
+         ============================================ -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>عن UniPath</h4>
+          <p>منصة UniPath تساعد آلاف الطلاب في اكتشاف وتقديم أفضل المنح الدراسية العالمية بسهولة وثقة.</p>
+          <div class="social-links">
+            <a href="https://wa.me/201500276855" class="social-link" title="واتساب" target="_blank">💬</a>
+            <a href="https://whatsapp.com/channel/0029Vb9zJqH2kNFqY7yYJl0L" class="social-link" title="قناة الواتساب"
+              target="_blank">📱</a>
+            <a href="https://www.facebook.com/share/1bCHYXDWYo/" class="social-link" title="فيسبوك"
+              target="_blank">f</a>
+            <a href="https://www.instagram.com/unipa1h?igsh=eWVqcDcwcnZreGVy" class="social-link" title="إنستاجرام"
+              target="_blank">📷</a>
+            <a href="https://t.me/unipa1h" class="social-link" title="تيليجرام" target="_blank">✈️</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>المنح الدراسية</h4>
+          <ul>
+            <li><a href="#scholarships">جميع المنح</a></li>
+            <li><a href="#scholarships">منح بكالوريوس</a></li>
+            <li><a href="#scholarships">منح ماجستير</a></li>
+            <li><a href="#scholarships">منح دكتوراه</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>الأدوات</h4>
+          <ul>
+            <li><a href="#" onclick="openModal('matching-modal'); return false;">نظام المطابقة</a></li>
+            <li><a href="#" onclick="openModal('comparison-modal'); return false;">أداة المقارنة</a></li>
+            <li><a href="#dashboard">لوحة التحكم</a></li>
+            <li><a href="#">نصائح التقديم</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201500276855" target="_blank">💬 رابط الاستفسارات و التقديم للمنح من خلالنا🩵</a>
+            </li>
+            <li><a href="https://whatsapp.com/channel/0029Vb9zJqH2kNFqY7yYJl0L" target="_blank">🩵 قناة الواتساب</a>
+            </li>
+            <li><a href="https://www.facebook.com/share/1bCHYXDWYo/" target="_blank">فيسبوك</a></li>
+            <li><a href="https://www.instagram.com/unipa1h?igsh=eWVqcDcwcnZreGVy" target="_blank">إنستاجرام</a></li>
+            <li><a href="https://t.me/unipa1h" target="_blank">تيليجرام</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider">
+        <p>&copy; 2026 UniPath. جميع الحقوق محفوظة. تم بناؤها بـ إحترافية لمساعدة الطلاب على تحقيق أحلامهم.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+         WHATSAPP BUTTON
+         ============================================ -->
+  <a href="https://wa.me/201500276855" class="whatsapp-button" title="تواصل معنا عبر الواتساب" target="_blank">
+    💬
+  </a>
+
+  <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+  <script>
+    /**
+     * UniPath - Smart Scholarship Platform
+     * @version 2.5.0
+     * @author UniPath Dev Team
+     * @description منصة ذكية لاكتشاف وإدارة المنح الدراسية العالمية باستخدام تقنيات الويب الحديثة.
+     * 
+     * الميزات المضمنة:
+     * 1. نظام إدارة الحالة العالمي (Global State Management)
+     * 2. محرك المطابقة الذكي (Smart Matching Engine)
+     * 3. أداة المقارنة المتقدمة (Scholarship Comparison Tool)
+     * 4. نظام الوضع الليلي/النهاري (Dynamic Theme System)
+     * 5. تتبع التفاعلات والتحليلات (Interaction Analytics)
+     * 6. نظام الإشعارات المتعدد (Notification System)
+     * 7. تحسينات الأداء والتحميل الكسول (Performance & Lazy Loading)
+     */
+
+    // ============================================
+    // GLOBAL STATE & CONFIGURATION
+    // ============================================
+    /**
+     * Global Application State Management
+     * يتحكم في حالة التطبيق بالكامل بما في ذلك البيانات والفلترة والمقارنة والسمات.
+     */
+    const APP_STATE = {
+      scholarships: [],
+      filteredScholarships: [],
+      comparisonList: [],
+      currentModal: null,
+      isDarkMode: localStorage.getItem('darkMode') === 'true',
+      currentScholarship: null,
+      filters: {
+        search: '',
+        country: 'all',
+        degree: 'all',
+        funding: 'all'
+      },
+      pagination: {
+        currentPage: 1,
+        itemsPerPage: 9
+      },
+      cache: new Map(),
+
+      // دالة لتحديث الحالة وإعادة الرندر
+      update(key, value) {
+        this[key] = value;
+        this.syncUI();
+      },
+
+      syncUI() {
+        renderScholarships();
+        updateDashboard();
+      }
+    };
+
+    /**
+     * Application Configuration
+     * الإعدادات العامة للتحكم في سلوك التطبيق.
+     */
+    const CONFIG = {
+      version: '2.5.0',
+      apiEndpoint: 'scholarships.json',
+      animationDuration: 300,
+      debounceDelay: 300,
+      maxComparisonItems: 3,
+      themeColors: {
+        light: {
+          primary: '#002B5B',
+          secondary: '#2B4865',
+          accent: '#256D85',
+          highlight: '#4FD1C5'
+        },
+        dark: {
+          primary: '#1A202C',
+          secondary: '#2D3748',
+          accent: '#4A5568',
+          highlight: '#4FD1C5'
+        }
+      }
+    };
+
+    /**
+     * Utility Functions
+     * وظائف مساعدة عامة تستخدم عبر التطبيق.
+     */
+    const Utils = {
+      formatDate(dateStr) {
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        return new Date(dateStr).toLocaleDateString('ar-EG', options);
+      },
+
+      truncateText(text, length) {
+        return text.length > length ? text.substring(0, length) + '...' : text;
+      },
+
+      debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      },
+
+      generateId() {
+        return Math.random().toString(36).substr(2, 9);
+      },
+
+      safeJSONParse(str, fallback = []) {
+        try {
+          return JSON.parse(str) || fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+    };
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function () {
+      initializeApp();
+    });
+
+    async function initializeApp() {
+      console.log('🚀 تهيئة التطبيق...');
+
+      // تحميل البيانات
+      await loadScholarships();
+
+      // تطبيق الوضع الليلي
+      applyTheme();
+
+      // تهيئة الأحداث
+      initializeEventListeners();
+
+      // تعبئة الفلاتر
+      populateFilters();
+
+      // عرض المنح الأولية
+      displayScholarships(APP_STATE.scholarships);
+
+      // تحديث لوحة التحكم
+      updateDashboard();
+
+      console.log('✅ تم تهيئة التطبيق بنجاح');
+    }
+
+    // ============================================
+    // DATA LOADING
+    // ============================================
+    async function loadScholarships() {
+      try {
+        const response = await fetch('scholarships.json');
+        if (!response.ok) throw new Error('فشل تحميل البيانات');
+        APP_STATE.scholarships = await response.json();
+        APP_STATE.filteredScholarships = [...APP_STATE.scholarships];
+        console.log(`✅ تم تحميل ${APP_STATE.scholarships.length} منحة`);
+      } catch (error) {
+        console.error('❌ خطأ في تحميل البيانات:', error);
+        showAlert('خطأ في تحميل البيانات. يرجى تحديث الصفحة.', 'danger');
+      }
+    }
+
+    // ============================================
+    // THEME MANAGEMENT
+    // ============================================
+    function applyTheme() {
+      const themeToggle = document.getElementById('themeToggle');
+      if (APP_STATE.isDarkMode) {
+        document.body.classList.add('dark-mode');
+        themeToggle.classList.add('active');
+        themeToggle.querySelector('.theme-toggle-circle').textContent = '🌙';
+      } else {
+        document.body.classList.remove('dark-mode');
+        themeToggle.classList.remove('active');
+        themeToggle.querySelector('.theme-toggle-circle').textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      APP_STATE.isDarkMode = !APP_STATE.isDarkMode;
+      localStorage.setItem('darkMode', APP_STATE.isDarkMode);
+      applyTheme();
+      animateThemeChange();
+    }
+
+    function animateThemeChange() {
+      document.body.style.opacity = '0.7';
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 150);
+    }
+
+    // ============================================
+    // EVENT LISTENERS
+    // ============================================
+    function initializeEventListeners() {
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('hamburger').addEventListener('click', toggleMobileMenu);
+      document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, CONFIG.debounceDelay));
+      document.getElementById('countryFilter').addEventListener('change', applyFilters);
+      document.getElementById('degreeFilter').addEventListener('change', applyFilters);
+      document.getElementById('fundingFilter').addEventListener('change', applyFilters);
+
+      // إغلاق الـ Modal عند الضغط خارجه
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function (e) {
+          if (e.target === this) closeModal(this.id);
+        });
+      });
+
+      // اختصارات لوحة المفاتيح
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && APP_STATE.currentModal) {
+          closeModal(APP_STATE.currentModal);
+        }
+      });
+    }
+
+    // ============================================
+    // FILTER & SEARCH
+    // ============================================
+    function populateFilters() {
+      const countries = [...new Set(APP_STATE.scholarships.map(s => s.country))];
+      const countrySelect = document.getElementById('countryFilter');
+      const matchCountrySelect = document.getElementById('matchCountry');
+
+      countries.forEach(country => {
+        const option = document.createElement('option');
+        option.value = country;
+        option.textContent = country;
+        countrySelect.appendChild(option);
+
+        const matchOption = option.cloneNode(true);
+        matchCountrySelect.appendChild(matchOption);
+      });
+    }
+
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const country = document.getElementById('countryFilter').value;
+      const degree = document.getElementById('degreeFilter').value;
+      const funding = document.getElementById('fundingFilter').value;
+
+      APP_STATE.filteredScholarships = APP_STATE.scholarships.filter(scholarship => {
+        const matchesSearch = scholarship.title.toLowerCase().includes(searchTerm) ||
+          scholarship.description.toLowerCase().includes(searchTerm);
+        const matchesCountry = !country || scholarship.country === country;
+        const matchesDegree = !degree || scholarship.degree === degree;
+        const matchesFunding = !funding || scholarship.funding === funding;
+
+        return matchesSearch && matchesCountry && matchesDegree && matchesFunding;
+      });
+
+      displayScholarships(APP_STATE.filteredScholarships);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('countryFilter').value = '';
+      document.getElementById('degreeFilter').value = '';
+      document.getElementById('fundingFilter').value = '';
+      APP_STATE.filteredScholarships = [...APP_STATE.scholarships];
+      displayScholarships(APP_STATE.filteredScholarships);
+    }
+
+    // ============================================
+    // DISPLAY FUNCTIONS
+    // ============================================
+    function displayScholarships(scholarships) {
+      const grid = document.getElementById('scholarshipsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (scholarships.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = scholarships.map((scholarship, index) => `
+                <div class="card scholarship-card" style="animation-delay: ${index * 50}ms;">
+                    <div class="scholarship-header">
+                        <div class="scholarship-title">
+                            <h3>${scholarship.title}</h3>
+                            <div class="country-badge">
+                                <span class="flag">${scholarship.flag}</span>
+                                <span>${scholarship.country}</span>
+                            </div>
+                        </div>
+                        <span class="funding-badge ${scholarship.funding === 'partial' ? 'partial' : ''}">
+                            ${scholarship.funding === 'full' ? 'تمويل كامل' : 'تمويل جزئي'}
+                        </span>
+                    </div>
+
+                    <div class="scholarship-meta">
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>${getDegreeLabel(scholarship.degree)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🏢</span>
+                            <span>${scholarship.provider}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>${formatDate(scholarship.closeDate)}</span>
+                        </div>
+                    </div>
+
+                    <p class="scholarship-description">${scholarship.description}</p>
+
+                    <div class="scholarship-footer">
+                        <button class="btn btn-primary" onclick="openScholarshipDetails('${scholarship.id}')">
+                            عرض التفاصيل
+                        </button>
+                        <button class="btn btn-secondary" onclick="addToComparison('${scholarship.id}')">
+                            مقارنة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+      // إضافة الرسوم المتحركة
+      document.querySelectorAll('.scholarship-card').forEach((card, index) => {
+        card.style.animation = `fadeInUp 0.6s ease-out ${index * 50}ms both`;
+      });
+    }
+
+    function openScholarshipDetails(scholarshipId) {
+      const scholarship = APP_STATE.scholarships.find(s => s.id === scholarshipId);
+      if (!scholarship) return;
+
+      APP_STATE.currentScholarship = scholarship;
+
+      const modal = document.getElementById('details-modal');
+      const title = document.getElementById('detailsTitle');
+      const body = document.getElementById('detailsBody');
+
+      title.textContent = scholarship.title;
+
+      body.innerHTML = `
+                <div class="modal-section">
+                    <h4>معلومات عامة</h4>
+                    <div class="detail-item">
+                        <div class="detail-label">الدولة</div>
+                        <div class="detail-value">${scholarship.country} ${scholarship.flag}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">الجهة المانحة</div>
+                        <div class="detail-value">${scholarship.provider}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">المستوى الدراسي</div>
+                        <div class="detail-value">${getDegreeLabel(scholarship.degree)}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">نوع التمويل</div>
+                        <div class="detail-value">${scholarship.funding === 'full' ? 'تمويل كامل' : 'تمويل جزئي'}</div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h4>الوصف</h4>
+                    <p>${scholarship.description}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>شروط الأهلية</h4>
+                    <p>${scholarship.eligibility}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>المميزات والمزايا</h4>
+                    <p>${scholarship.perks}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>المستندات المطلوبة</h4>
+                    <p>${scholarship.documents}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>التخصصات المتاحة</h4>
+                    <p>${scholarship.majors}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>طريقة التقديم</h4>
+                    <p>${scholarship.applyMethod}</p>
+                </div>
+
+                <div class="modal-section" style="background: linear-gradient(135deg, rgba(79, 209, 197, 0.1), rgba(44, 122, 123, 0.1)); padding: var(--spacing-lg); border-radius: var(--radius-lg); border-right: 4px solid var(--color-turquoise);">
+                    <h4 style="color: var(--color-turquoise);">💡 نصيحة UniPath</h4>
+                    <p>${scholarship.uniPathTips}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>المواعيد المهمة</h4>
+                    <div class="detail-item">
+                        <div class="detail-label">تاريخ الفتح</div>
+                        <div class="detail-value">${formatDate(scholarship.openDate)}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">الموعد النهائي</div>
+                        <div class="detail-value">${formatDate(scholarship.closeDate)}</div>
+                    </div>
+                    <div class="detail-item">
+                    <div class="detail-label">الوقت المتبقي</div>
+                        <div class="detail-value">${getTimeRemaining(scholarship.openDate, scholarship.closeDate)}</div>
+                    </div>
+                </div>
+            `;
+
+      openModal('details-modal');
+    }
+
+    // ============================================
+    // MODAL MANAGEMENT
+    // ============================================
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+
+      APP_STATE.currentModal = modalId;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      // تأثير الظهور
+      modal.style.animation = 'fadeIn 0.3s ease-out';
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      APP_STATE.currentModal = null;
+    }
+
+    // ============================================
+    // MATCHING SYSTEM
+    // ============================================
+    // ============================================
+    // SMART MATCHING ENGINE (V2.0)
+    // ============================================
+    const MatchingEngine = {
+      calculate(userData, scholarship) {
+        let score = 0;
+        let details = [];
+
+        // 1. الموقع الجغرافي (30 نقطة)
+        if (scholarship.country === userData.country) {
+          score += 30;
+          details.push('تطابق الدولة المفضلة');
+        }
+
+        // 2. المستوى الأكاديمي (25 نقطة)
+        if (scholarship.degree === userData.degree) {
+          score += 25;
+          details.push('تطابق المستوى الدراسي');
+        }
+
+        // 3. التخصص (25 نقطة)
+        if (scholarship.majors.toLowerCase().includes(userData.major.toLowerCase())) {
+          score += 25;
+          details.push('تطابق التخصص');
+        }
+
+        // 4. المعدل التراكمي (20 نقطة)
+        const gpaScore = this.calculateGPAScore(userData.gpa);
+        score += gpaScore;
+        if (gpaScore > 0) details.push('تطابق المعايير الأكاديمية');
+
+        return {
+          total: Math.min(score, 100),
+          reasons: details
+        };
+      },
+
+      calculateGPAScore(gpa) {
+        if (gpa >= 3.8) return 20;
+        if (gpa >= 3.5) return 15;
+        if (gpa >= 3.0) return 10;
+        return 0;
+      }
+    };
+
+    function runMatching() {
+      const userData = {
+        gpa: parseFloat(document.getElementById('matchGPA').value),
+        country: document.getElementById('matchCountry').value,
+        degree: document.getElementById('matchDegree').value,
+        major: document.getElementById('matchMajor').value
+      };
+
+      if (!userData.gpa || !userData.country || !userData.degree || !userData.major) {
+        showAlert('يرجى ملء جميع الحقول للحصول على نتيجة دقيقة', 'warning');
+        return;
+      }
+
+      Analytics.track('matching_run', userData);
+
+      const matches = APP_STATE.scholarships.map(scholarship => {
+        const result = MatchingEngine.calculate(userData, scholarship);
+        return { scholarship, score: result.total, reasons: result.reasons };
+      })
+        .filter(item => item.score > 40)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+
+      displayMatchingResults(matches);
+    }
+
+    function displayMatchingResults(matches) {
+      const resultsDiv = document.getElementById('matchingResults');
+
+      if (matches.length === 0) {
+        resultsDiv.innerHTML = '<div class="alert alert-warning">لم يتم العثور على منح مطابقة لبياناتك</div>';
+        return;
+      }
+
+      resultsDiv.innerHTML = `
+                <div class="alert alert-success">
+                    ✅ تم العثور على ${matches.length} منح مناسبة لك!
+                </div>
+                <div style="margin-top: var(--spacing-lg);">
+                    ${matches.map((item, index) => `
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--bg-primary); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+                            <div>
+                                <div style="font-weight: 600; color: var(--text-primary);">${index + 1}. ${item.scholarship.title}</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">${item.scholarship.country}</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: 900; color: var(--color-turquoise);">${item.score}%</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">مطابقة</div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="openScholarshipDetails('${item.scholarship.id}')">
+                                    عرض
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+    }
+
+    // ============================================
+    // COMPARISON SYSTEM
+    // ============================================
+    function addToComparison(scholarshipId) {
+      if (!scholarshipId && APP_STATE.currentScholarship) {
+        scholarshipId = APP_STATE.currentScholarship.id;
+      }
+
+      if (!scholarshipId) return;
+
+      if (!APP_STATE.comparisonList.includes(scholarshipId)) {
+        if (APP_STATE.comparisonList.length >= 3) {
+          showAlert('يمكنك مقارنة 3 منح فقط كحد أقصى', 'warning');
+          return;
+        }
+        APP_STATE.comparisonList.push(scholarshipId);
+        showAlert('تمت إضافة المنحة للمقارنة', 'success');
+      } else {
+        showAlert('هذه المنحة موجودة بالفعل في المقارنة', 'info');
+      }
+
+      updateComparisonDisplay();
+    }
+
+    function updateComparisonDisplay() {
+      const comparisonContent = document.getElementById('comparisonContent');
+
+      if (APP_STATE.comparisonList.length === 0) {
+        comparisonContent.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚖️</div><p>لم تقم بإضافة أي منح للمقارنة بعد</p></div>';
+        return;
+      }
+
+      const scholarshipsToCompare = APP_STATE.scholarships.filter(s =>
+        APP_STATE.comparisonList.includes(s.id)
+      );
+
+      let tableHTML = '<table class="comparison-table"><thead><tr><th>المعيار</th>';
+      scholarshipsToCompare.forEach(s => {
+        tableHTML += `<th>${s.title}</th>`;
+      });
+      tableHTML += '</tr></thead><tbody>';
+
+      const criteria = [
+        { label: 'الدولة', key: 'country' },
+        { label: 'المستوى الدراسي', key: 'degree', transform: getDegreeLabel },
+        { label: 'نوع التمويل', key: 'funding', transform: (v) => v === 'full' ? 'تمويل كامل' : 'تمويل جزئي' },
+        { label: 'الجهة المانحة', key: 'provider' },
+        { label: 'الموعد النهائي', key: 'closeDate', transform: formatDate }
+      ];
+
+      criteria.forEach(criterion => {
+        tableHTML += `<tr><td style="font-weight: 600;">${criterion.label}</td>`;
+        scholarshipsToCompare.forEach(s => {
+          const value = criterion.transform ? criterion.transform(s[criterion.key]) : s[criterion.key];
+          tableHTML += `<td>${value}</td>`;
+        });
+        tableHTML += '</tr>';
+      });
+
+      tableHTML += '</tbody></table>';
+      comparisonContent.innerHTML = tableHTML;
+    }
+
+    function clearComparison() {
+      APP_STATE.comparisonList = [];
+      updateComparisonDisplay();
+      showAlert('تم مسح المقارنة', 'info');
+    }
+
+    // ============================================
+    // DASHBOARD
+    // ============================================
+    function updateDashboard() {
+      const now = new Date();
+
+      // 1. تصفية المنح المتاحة للتقديم حالياً (بدأ تقديمها ولم تنتهِ بعد)
+      const activeScholarships = APP_STATE.scholarships.filter(s => {
+        const openDate = new Date(s.openDate);
+        const closeDate = new Date(s.closeDate);
+        return now >= openDate && now <= closeDate;
+      });
+
+      // 2. ترتيب المنح النشطة من الأقرب تاريخ إغلاق إلى الأبعد
+      const sortedUpcoming = [...activeScholarships].sort((a, b) => new Date(a.closeDate) - new Date(b.closeDate));
+
+      // تحديث العدادات الرقمية في لوحة التحكم
+      if (document.getElementById('dashValue1')) {
+        document.getElementById('dashValue1').textContent = APP_STATE.scholarships.length;
+      }
+      if (document.getElementById('dashValue2')) {
+        // تحديث عداد المواعيد القادمة ليعبر عن المنح النشطة المرتبة
+        document.getElementById('dashValue2').textContent = sortedUpcoming.length;
+      }
+      if (document.getElementById('dashValue3')) {
+        document.getElementById('dashValue3').textContent = activeScholarships.length;
+      }
+      if (document.getElementById('dashValue4')) {
+        document.getElementById('dashValue4').textContent = [...new Set(APP_STATE.scholarships.map(s => s.country))].length;
+      }
+
+      // عرض أول 5 منح مفتوحة وتستحق التقديم ومقتربة من الإغلاق
+      displayUpcomingDeadlines(sortedUpcoming.slice(0, 5));
+    }
+
+    function displayUpcomingDeadlines(scholarships) {
+      const container = document.getElementById('upcomingDeadlines');
+      if (!container) return;
+
+      if (scholarships.length === 0) {
+        container.innerHTML = '<div style="padding: var(--spacing-md); text-align: center; opacity: 0.7;">لا توجد منح قادمة حالياً</div>';
+        return;
+      }
+
+      container.innerHTML = scholarships.map(s => `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md); border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+                <div style="font-weight: 600;">${s.title}</div>
+                <div style="font-size: 0.85rem; opacity: 0.8;">${s.country}</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 0.9rem; font-weight: 600;">${formatDate(s.closeDate)}</div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">${getTimeRemaining(s.openDate, s.closeDate)}</div>
+            </div>
+        </div>
+    `).join('');
+    }
+
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    /**
+     * Content Management Utilities
+     * مجموعة من الوظائف المتقدمة للتعامل مع المحتوى والبيانات.
+     */
+    const ContentManager = {
+      getDegreeLabel(degree) {
+        const labels = {
+          'bachelor': 'بكالوريوس (Bachelor)',
+          'master': 'ماجستير (Master)',
+          'phd': 'دكتوراه (PhD)',
+          'diploma': 'دبلوم عالي (Diploma)',
+          'short-course': 'دورة قصيرة (Short Course)'
+        };
+        return labels[degree] || degree;
+      },
+
+      formatDate(dateString) {
+        if (!dateString) return 'غير محدد';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-EG', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          weekday: 'long'
+        });
+      },
+
+      getTimeRemaining(openDateString, closeDateString) {
+        if (!closeDateString) return 'غير محدد';
+
+        const now = new Date();
+        const closeDate = new Date(closeDateString);
+
+        // 1. التحقق أولاً إذا كان هنالك تاريخ بداية للتقديم ولم يحن بعد
+        if (openDateString) {
+          const openDate = new Date(openDateString);
+          if (now < openDate) {
+            return '⏳ لم يبدأ التقديم بعد';
+          }
+        }
+
+        // 2. حساب الوقت المتبقي للإغلاق
+        const diff = closeDate - now;
+
+        // إذا انتهى تاريخ الإغلاق
+        if (diff < 0) {
+          return '⚠️ انتهى التقديم';
+        }
+
+        // حساب الأيام والساعات المتبقية
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+        if (days > 30) {
+          return 'متبقي أكثر من شهر';
+        }
+        if (days > 0) {
+          return `متبقي ${days} يوم و ${hours} ساعة`;
+        }
+        return `متبقي ${hours} ساعة فقط!`;
+      },
+
+      getFundingStatus(type) {
+        return type === 'full' ?
+          '<span class="badge badge-success">تمويل كامل</span>' :
+          '<span class="badge badge-warning">تمويل جزئي</span>';
+      }
+    };
+
+    function getDegreeLabel(degree) {
+      return ContentManager.getDegreeLabel(degree);
+    }
+
+    function formatDate(dateString) {
+      return ContentManager.formatDate(dateString);
+    }
+
+    function getTimeRemaining(openDate, closeDate) {
+      return ContentManager.getTimeRemaining(openDate, closeDate);
+    }
+
+    function debounce(func, delay) {
+      let timeoutId;
+      return function (...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => func(...args), delay);
+      };
+    }
+
+    function scrollToScholarships() {
+      document.getElementById('scholarships').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function shareScholarship() {
+      if (!APP_STATE.currentScholarship) return;
+
+      const text = `تحقق من منحة ${APP_STATE.currentScholarship.title} في UniPath! 🎓`;
+      const url = window.location.href;
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'UniPath',
+          text: text,
+          url: url
+        });
+      } else {
+        showAlert('تم نسخ رابط المشاركة', 'success');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.querySelector('nav');
+      if (nav.classList.contains('nav-mobile')) {
+        nav.classList.remove('nav-mobile');
+      } else {
+        nav.classList.add('nav-mobile');
+      }
+    }
+
+    // ============================================
+    // NOTIFICATION SYSTEM
+    // ============================================
+    const NotificationManager = {
+      queue: [],
+      isProcessing: false,
+      container: null,
+
+      init() {
+        this.container = document.createElement('div');
+        this.container.id = 'notification-container';
+        this.container.style.cssText = `
+                    position: fixed;
+                    top: var(--spacing-lg);
+                    left: var(--spacing-lg);
+                    z-index: 9999;
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing-sm);
+                    pointer-events: none;
+                `;
+        document.body.appendChild(this.container);
+      },
+
+      show(message, type = 'info', duration = 3000) {
+        if (!this.container) this.init();
+
+        const notification = document.createElement('div');
+        notification.className = `alert alert-${type} animate-slide-in-right`;
+        notification.style.cssText = `
+                    pointer-events: auto;
+                    margin-bottom: 0;
+                    min-width: 300px;
+                    box-shadow: var(--shadow-lg);
+                `;
+
+        notification.innerHTML = `
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);">
+                        <span>${message}</span>
+                        <button onclick="this.parentElement.parentElement.remove()" style="background:none; border:none; cursor:pointer; font-size: 1.2rem;">✕</button>
+                    </div>
+                `;
+
+        this.container.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.opacity = '0';
+          notification.style.transform = 'translateX(-20px)';
+          notification.style.transition = 'all 0.5s ease';
+          setTimeout(() => notification.remove(), 500);
+        }, duration);
+      }
+    };
+
+    function showAlert(message, type = 'info') {
+      NotificationManager.show(message, type);
+    }
+
+    // ============================================
+    // ANALYTICS & INTERACTION TRACKING
+    // ============================================
+    const Analytics = {
+      events: [],
+      startTime: Date.now(),
+
+      track(eventName, data = {}) {
+        const event = {
+          name: eventName,
+          data: data,
+          timestamp: Date.now() - this.startTime
+        };
+        this.events.push(event);
+        console.log(`📊 Analytics Event: ${eventName}`, data);
+      },
+
+      getSummary() {
+        return {
+          totalEvents: this.events.length,
+          duration: (Date.now() - this.startTime) / 1000,
+          events: this.events
+        };
+      }
+    };
+
+    // تتبع النقرات العامة
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, a');
+      if (target) {
+        Analytics.track('click', {
+          text: target.innerText || target.title,
+          id: target.id,
+          class: target.className
+        });
+      }
+    });
+
+    // ============================================
+    // PERFORMANCE OPTIMIZATION
+    // ============================================
+    const Performance = {
+      init() {
+        this.setupLazyLoading();
+        this.setupScrollOptimization();
+        this.logLoadTime();
+      },
+
+      setupLazyLoading() {
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                if (el.tagName === 'IMG') el.src = el.dataset.src;
+                el.classList.add('fade-in');
+                observer.unobserve(el);
+              }
+            });
+          });
+
+          document.querySelectorAll('[data-src], .card').forEach(el => observer.observe(el));
+        }
+      },
+
+      setupScrollOptimization() {
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+          if (scrollTimeout) cancelAnimationFrame(scrollTimeout);
+          scrollTimeout = requestAnimationFrame(() => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+              header.style.padding = 'var(--spacing-xs) 0';
+              header.style.boxShadow = 'var(--shadow-lg)';
+            } else {
+              header.style.padding = 'var(--spacing-md) 0';
+              header.style.boxShadow = 'var(--shadow-sm)';
+            }
+          });
+        }, { passive: true });
+      },
+
+      logLoadTime() {
+        if (window.performance && window.performance.timing) {
+          window.addEventListener('load', () => {
+            const t = window.performance.timing;
+            const loadTime = t.loadEventEnd - t.navigationStart;
+            Analytics.track('page_load', { duration_ms: loadTime });
+          });
+        }
+      }
+    };
+
+    Performance.init();
+  </script>
+</body>
+
+</html>
